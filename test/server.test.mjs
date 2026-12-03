@@ -10,7 +10,7 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const here = dirname(fileURLToPath(import.meta.url));
-const SERVER = join(here, "..", "server.mjs");
+const SERVER = join(here, "..", "plugins", "grill-with-ui", "skills", "grill-with-ui", "server.mjs");
 const home = mkdtempSync(join(tmpdir(), "grill-home-"));
 const env = { ...process.env, GRILL_HOME: home };
 const tmp = (p) => mkdtempSync(join(tmpdir(), p));

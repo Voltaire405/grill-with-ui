@@ -21,8 +21,6 @@
 //                                                   --all also prints the LAN URL when the server exposes one
 //   patch    --session DIR [--file P]               apply a JSON patch (stdin, or the file P) to state.json: merge,
 //                                                   validate, write atomically, print one short summary line
-//
-// Session and global file inventory: README.md (Files).
 import http from "node:http";
 import crypto from "node:crypto";
 import fs from "node:fs";

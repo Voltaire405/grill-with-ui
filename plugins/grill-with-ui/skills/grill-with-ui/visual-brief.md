@@ -34,8 +34,8 @@ The questions are the source of truth; the visual is derived from them.
 
 `<session>/visual.html`, **one self-contained file**: inline CSS and JS, system fonts, no
 network requests, no external assets except the Mermaid option below. These are artifact
-requirements; see [Server commands](README.md#server-commands) for the sandbox's security
-guarantees. Before you finish, run `grep -n '://' <session>/visual.html`; the only
+requirements: the server's sandbox gives your scripts an opaque origin, so they cannot read
+the session or submit a Send, but it does not block the network. Before you finish, run `grep -n '://' <session>/visual.html`; the only
 allowed hit is the Mermaid script tag described below.
 
 Start the file with an HTML comment: the topic, the questions it reflects (id and one

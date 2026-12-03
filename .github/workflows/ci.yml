@@ -21,6 +21,6 @@ jobs:
       - uses: actions/setup-node@v6
         with:
           node-version: ${{ matrix.node }}
-      - run: node --check server.mjs
-      - run: node --check markdown.mjs
+      - run: node --check plugins/grill-with-ui/skills/grill-with-ui/server.mjs
+      - run: node --check plugins/grill-with-ui/skills/grill-with-ui/markdown.mjs
       - run: node --test test/*.test.mjs

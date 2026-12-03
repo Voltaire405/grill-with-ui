@@ -409,7 +409,7 @@ No question was deferred. Items left out of the next version, and what would bri
 ## Implementation references
 
 The implemented state fields, patch constraints, and authoring rules live in
-[SKILL.md](../SKILL.md#statejson), with validation in `server.mjs` (`validateState` and
+[SKILL.md](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#statejson), with validation in `server.mjs` (`validateState` and
 `validateAxesChange`). See [README Use](../README.md#use) for the shipped page behavior,
 including compatibility with older sessions. These replace the provisional build notes.
 

@@ -92,7 +92,7 @@ keeps one Claude session behind it so nothing is ever out of context.
   the terminal fallback. Developed in its own repo (`~/Projects/grill-with-ui`), symlinked
   into `~/.claude/skills/`, publishable later via skills.sh and as a Claude Code plugin.
 - **Wait mode in v1** (Q13): agents without a persistent Monitor use the
-  [wait-mode protocol](../SKILL.md#wait-mode-agents-without-a-monitor-tool).
+  [wait-mode protocol](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#wait-mode-agents-without-a-monitor-tool).
 - **Fonts: system stack only** (spike grill Q1, 2026-09-06). A serif stack for headings
   (Iowan Old Style, Charter, Georgia) and the platform sans for body. No network, no binary
   font files in the skill. Bundling woff2 is the answer only if the exact typeface becomes
@@ -155,7 +155,7 @@ keeps one Claude session behind it so nothing is ever out of context.
 
 ## State and event reference
 
-The current [state and event schema](../SKILL.md#statejson) in `SKILL.md` supersedes the
+The current [state and event schema](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#statejson) in `SKILL.md` supersedes the
 spike's state sketch.
 
 ## Next

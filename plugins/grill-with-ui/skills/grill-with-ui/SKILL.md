@@ -199,8 +199,8 @@ described there, then return to listening.
      set the question's `status: "reopened"`, append the quoted note to its `thread`, set
      its `rec` to what the note implies, and set `updated: true`. The answer changes only
      when the user answers the reopened question. The visual follows the note either way.
-   - `finish` → see Finish below, after the other actions. For what the page includes when
-     the user confirms, see [README: Use](README.md#use).
+   - `finish` → see Finish below, after the other actions. The page sends it as soon as the user
+     confirms, together with any pending items, as Send would.
 3. If an answer changes the recommendation of a still-open question, give that question its
    new `rec` and `updated: true` (the page marks it). Set `updated: false` once the user
    answers it.
@@ -450,8 +450,8 @@ starting another. Never start `serve` as a harness background task or with a she
 can hold your turn so `wait` never runs. Verify it with `url` as in Start. If the harness
 terminates detached children, keep `serve` in a harness-managed running shell session that
 lets you continue calling tools while it runs, and verify `url` again. A live page confirms
-the server is running, **not** that the agent is listening. See [Use](README.md#use) for the
-page's listener warning and `listenerOf` in `server.mjs` for its heartbeat grace period.
+the server is running, **not** that the agent is listening: the page warns **No agent is
+listening** once it sees none. See `listenerOf` in `server.mjs` for the heartbeat grace period.
 Keep the gap between waits short.
 
 Keep this loop active in the current agent turn:

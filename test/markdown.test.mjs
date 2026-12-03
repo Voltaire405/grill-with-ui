@@ -2,7 +2,7 @@
 // Seam: pure md(text) -> safe HTML. No DOM, no server.
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { md } from "../markdown.mjs";
+import { md } from "../plugins/grill-with-ui/skills/grill-with-ui/markdown.mjs";
 
 test("backticks render as code and HTML is escaped", () => {
   assert.equal(md("Use `code` here"), "Use <code>code</code> here");

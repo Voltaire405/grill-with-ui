@@ -60,7 +60,7 @@ What the agent needs at run time:
 
 - **A shell tool and Node 20+.** Claude Code is woken per Send by its persistent Monitor
   tool. Agents without one use **wait mode**: `serve --detach` starts the page server,
-  and a foreground `wait` loop receives sends. Follow [Wait mode](SKILL.md#wait-mode-agents-without-a-monitor-tool)
+  and a foreground `wait` loop receives sends. Follow [Wait mode](plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#wait-mode-agents-without-a-monitor-tool)
   for startup, harness fallback, and turn-boundary requirements.
 - **Optionally a subagent tool**, for Visualize. See [Use](#use) for the drawing modes;
   without a subagent tool, the agent draws inline.
@@ -224,7 +224,7 @@ remain trusted: POSTs without an Origin header are allowed after the Host check.
 `/visual` is sent with `Content-Security-Policy: sandbox allow-scripts`: its scripts run
 with an opaque origin, even when opened in a separate tab. They cannot read the grill's
 session responses or submit an accepted Send. This sandbox does not disable networking;
-the [visual brief](visual-brief.md#the-file) defines the artifact's offline requirements.
+the [visual brief](plugins/grill-with-ui/skills/grill-with-ui/visual-brief.md#the-file) defines the artifact's offline requirements.
 POST bodies over 1 MB on `/send` and `/theme` are refused with 413.
 
 `GRILL_HOME` overrides `~/.grill-with-ui`.

@@ -98,12 +98,12 @@ finished. He requested that visualization stop auto-regenerating each turn.
   [Server commands](../README.md#server-commands) for the sandbox's security guarantees.
   The page reloads the iframe when `visual.version` changes.
 
-- **Who draws the file**: see [Subagent or inline](../SKILL.md#subagent-or-inline) for
+- **Who draws the file**: see [Subagent or inline](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#subagent-or-inline) for
   mode selection and execution. The user-facing toggle is described in [Use](../README.md#use).
-- **Prototype context**: see the [visual brief](../visual-brief.md#the-file) for the
+- **Prototype context**: see the [visual brief](../plugins/grill-with-ui/skills/grill-with-ui/visual-brief.md#the-file) for the
   fidelity rules for existing apps and new UI.
 - **Background draws**: the draw lifecycle and handling of queued requests are defined in
-  [Visualize](../SKILL.md#visualize).
+  [Visualize](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#visualize).
 
 ## Verified facts
 
@@ -123,7 +123,7 @@ finished. He requested that visualization stop auto-regenerating each turn.
   interview response. Mitigation: explicit redraws, an Out of date indicator between
   draws, and publishing the next round with its send acknowledgement in one update.
 - **Sandbox surprises.** Keep visuals self-contained under the
-  [visual brief's artifact rules](../visual-brief.md#the-file); the server's isolation
+  [visual brief's artifact rules](../plugins/grill-with-ui/skills/grill-with-ui/visual-brief.md#the-file); the server's isolation
   guarantees are documented in [Server commands](../README.md#server-commands).
 
 ## Deferred
@@ -140,5 +140,5 @@ finished. He requested that visualization stop auto-regenerating each turn.
 
 ## State and event additions (for the build)
 
-See the [state and event reference](../SKILL.md#statejson) and
-[Subagent or inline](../SKILL.md#subagent-or-inline) for draw-request handling.
+See the [state and event reference](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#statejson) and
+[Subagent or inline](../plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#subagent-or-inline) for draw-request handling.
