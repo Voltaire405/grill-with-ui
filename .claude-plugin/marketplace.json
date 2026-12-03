@@ -1,0 +1,12 @@
+{
+  "name": "voltaire405",
+  "description": "Plugins for Claude Code maintained by Voltaire405.",
+  "owner": { "name": "Voltaire405", "url": "https://github.com/Voltaire405" },
+  "plugins": [
+    {
+      "name": "grill-with-ui",
+      "source": "./plugins/grill-with-ui",
+      "description": "Run a grilling design interview on a local browser page instead of the terminal."
+    }
+  ]
+}

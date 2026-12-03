@@ -1,0 +1,10 @@
+{
+  "name": "grill-with-ui",
+  "version": "1.0.0",
+  "description": "Run a grilling design interview on a local browser page instead of the terminal.",
+  "author": { "name": "Jason Ku", "url": "https://github.com/jasonku09" },
+  "homepage": "https://github.com/Voltaire405/grill-with-ui",
+  "repository": "https://github.com/Voltaire405/grill-with-ui",
+  "license": "MIT",
+  "keywords": ["design", "interview", "planning", "skill"]
+}
