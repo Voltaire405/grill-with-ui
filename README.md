@@ -1,7 +1,7 @@
 # grill-with-ui
 
-A skill for coding agents that moves a "grilling" design interview out of the terminal and
-onto a local browser page. The agent asks its questions as cards, each with lettered options
+A Claude Code plugin that moves a "grilling" design interview out of the terminal and
+onto a local browser page. Claude asks its questions as cards, each with lettered options
 and a highlighted recommendation. You answer them in any order, defer or reopen them, discuss
 any single one in its own thread without losing the rest of the session, and press one
 button, **Send to Agent**, to ship everything you staged as a single turn. At the end the
@@ -30,40 +30,56 @@ Submissions made while the agent is not listening remain queued for resume.
 
 ## Install
 
-The skill is a plain [Agent Skills](https://agentskills.io) folder (`SKILL.md` plus one
-script and one page), so it installs the same way everywhere: put this folder where your
-agent looks for skills, under the name `grill-with-ui`. A symlink keeps `git pull` as the
-update path; copying the folder works too. Node 20 or newer is the only requirement.
+You need [Claude Code](https://code.claude.com/docs) and Node 20 or newer. There are no
+dependencies to install and nothing to build.
 
-```sh
-git clone https://github.com/jasonku09/grill-with-ui ~/Projects/grill-with-ui
-ln -s ~/Projects/grill-with-ui ~/.claude/skills/grill-with-ui   # Claude Code (Cursor reads it too)
-ln -s ~/Projects/grill-with-ui ~/.agents/skills/grill-with-ui   # Codex, Gemini CLI, Cursor, Copilot
+This repo is a plugin marketplace named `voltaire405`. Inside Claude Code, add it and
+install the plugin:
+
+```
+/plugin marketplace add Voltaire405/grill-with-ui
+/plugin install grill-with-ui@voltaire405
 ```
 
-Where each agent looks, and how to start a grill once it is there:
+On Claude Code 2.1.275 or later, one line does both:
 
-| Agent | User-level folder | Project-level folder | Start a grill |
-|---|---|---|---|
-| Claude Code | `~/.claude/skills/` | `.claude/skills/` | `/grill-with-ui <topic>` |
-| Codex (CLI, IDE) | `~/.agents/skills/` | `.agents/skills/` | `$grill-with-ui <topic>` |
-| Gemini CLI | `~/.gemini/skills/` or `~/.agents/skills/` | `.gemini/skills/` or `.agents/skills/` | say "grill with ui: <topic>"; accept the activation prompt |
-| Cursor | `~/.cursor/skills/` or `~/.agents/skills/` (also `~/.claude/skills/`) | `.cursor/skills/` or `.agents/skills/` | `/grill-with-ui <topic>` in Agent chat |
-| GitHub Copilot (CLI, VS Code, JetBrains) | `~/.copilot/skills/` or `~/.agents/skills/` | `.github/skills/`, `.claude/skills/`, or `.agents/skills/` | say "grill with ui: <topic>" |
-| Any other agent that reads `SKILL.md` | its skills folder | | say "grill with ui: <topic>" |
+```
+/plugin install grill-with-ui --marketplace Voltaire405/grill-with-ui
+```
 
-Paths are from each product's documentation as of September 2026; `/skills` (Codex,
-Gemini CLI) or the agent's skill picker will show whether the install landed. The skill's
-description names the phrase "grill with ui", so plain language works on every agent.
+Then start a grill as [Use](#use) describes. The skill's full name is
+`/grill-with-ui:grill-with-ui`; `/grill-with-ui` reaches it too, and so does saying "grill with
+ui: <topic>". If you installed it earlier as a skill folder in `~/.claude/skills/grill-with-ui`,
+remove that one so you do not have two copies.
 
-What the agent needs at run time:
+### Update and uninstall
 
-- **A shell tool and Node 20+.** Claude Code is woken per Send by its persistent Monitor
-  tool. Agents without one use **wait mode**: `serve --detach` starts the page server,
-  and a foreground `wait` loop receives sends. Follow [Wait mode](plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#wait-mode-agents-without-a-monitor-tool)
-  for startup, harness fallback, and turn-boundary requirements.
-- **Optionally a subagent tool**, for Visualize. See [Use](#use) for the drawing modes;
-  without a subagent tool, the agent draws inline.
+From your shell:
+
+```sh
+claude plugin marketplace update voltaire405
+claude plugin update grill-with-ui@voltaire405   # restart Claude Code to apply
+claude plugin uninstall grill-with-ui@voltaire405
+```
+
+### Work on the plugin
+
+Load your checkout for one session, without installing it:
+
+```sh
+git clone https://github.com/Voltaire405/grill-with-ui
+claude --plugin-dir grill-with-ui/plugins/grill-with-ui
+```
+
+Installed users only receive changes when `version` in
+`plugins/grill-with-ui/.claude-plugin/plugin.json` goes up, so bump it with each release.
+
+### At run time
+
+Claude Code is woken on each Send by its persistent Monitor tool. Where that tool is not
+available, the skill falls back to
+[wait mode](plugins/grill-with-ui/skills/grill-with-ui/SKILL.md#wait-mode-agents-without-a-monitor-tool).
+A subagent draws the pictures for Visualize; see [Use](#use) for the drawing modes.
 
 ## Use
 
@@ -164,12 +180,17 @@ Session state lives outside your repo, so there is nothing to gitignore:
 `<project-key>` is the git common root of the project with slashes turned into dashes, so
 every worktree of a repo sees the same sessions; outside git it is the working directory.
 
-In this repo: `server.mjs` (the server and CLI), `page.html` (the page), `SKILL.md` (the
-prompt the agent follows), `test/`, and `design/` + `docs/design.md` (how it was designed).
+In this repo: `.claude-plugin/marketplace.json` (the marketplace) and `plugins/grill-with-ui/`
+(the plugin). The skill lives in `plugins/grill-with-ui/skills/grill-with-ui/`: `server.mjs` (the server
+and CLI), `page.html` (the page), `SKILL.md` (the prompt the agent follows), and
+`visual-brief.md`. Outside the plugin, so never installed: `test/`, and `design/` +
+`docs/design.md` (how it was designed).
 `design/record-demo.mjs` re-records the GIF above by driving the real page; it needs
 Playwright and `ffmpeg`.
 
 ## Server commands
+
+Run these from `plugins/grill-with-ui/skills/grill-with-ui/`.
 
 ```
 node server.mjs new      --topic T [--doc P]                  create a session, print its folder
@@ -232,6 +253,8 @@ POST bodies over 1 MB on `/send` and `/theme` are refused with 413.
 ## Tests
 
 ```sh
+claude plugin validate --strict .
+claude plugin validate --strict plugins/grill-with-ui
 node --test test/server.test.mjs
 PLAYWRIGHT_PKG=/path/to/node_modules/@playwright/test/index.mjs node test/page.e2e.mjs
 PLAYWRIGHT_PKG=/path/to/node_modules/@playwright/test/index.mjs node test/manual-visual.e2e.mjs
